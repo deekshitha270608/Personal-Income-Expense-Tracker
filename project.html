@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Income and Expenses Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    
+
+</head>
+<body>
+
+    <h1>Personal Income and Expenses Tracker</h1>
+
+    <h2>Add Transaction</h2>
+
+    <form id="transactionForm">
+
+        <label>Transaction Type:</label><br>
+
+        <input type="radio" id="income" name="type" value="Income" checked>
+        <label for="income">Income</label>
+
+        <input type="radio" id="expense" name="type" value="Expense">
+        <label for="expense">Expense</label>
+
+        <br><br>
+
+        <label for="amount">Amount (₹):</label><br>
+        <input type="number" id="amount" name="amount"
+               min="0.01" step="0.01" placeholder="Enter amount" required>
+
+        <br><br>
+
+        <label for="date">Transaction Date:</label><br>
+        <input type="date" id="date" name="date" required>
+
+        <br><br>
+
+        <label for="category">Category:</label><br>
+        <select id="category" name="category" required>
+            <option value="">Select Category</option>
+            <option value="Salary">Salary</option>
+            <option value="Food">Food</option>
+            <option value="Education">Education</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Health">Health</option>
+            <option value="Others">Others</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Add Transaction</button>
+
+    </form>
+
+    <hr>
+
+<button type="button" id="loadSamples">
+    Load Sample Expenses
+</button>
+
+    <h2>Transaction Summary</h2>
+
+    <p>Total Income: ₹<span id="totalIncome">0</span></p>
+
+    <p>Total Expenses: ₹<span id="totalExpense">0</span></p>
+
+    <p>Available Balance: ₹<span id="balance">0</span></p>
+
+    <h2>Transaction History</h2>
+
+    <table border="1">
+    
+        <thead>
+            
+            <tr>
+                <th>S.No</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Amount (₹)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="transactionTable">
+        </tbody>
+
+    </table>
+
+<h2>Transaction Summary</h2>
+
+<div class="summary-grid"> 
+
+
+
+    <div class="card income-card">
+        <h3>Total Income</h3>
+        <p>₹<span id="totalIncome">0</span></p>
+
+        <div class="bar-container">
+            <div class="income-bar"></div>
+        </div>
+    </div>
+
+    <div class="card expense-card">
+        <h3>Total Expenses</h3>
+        <p>₹<span id="totalExpense">0</span></p>
+
+        <div class="bar-container">
+            <div class="expense-bar"></div>
+        </div>
+    </div>
+
+    <div class="card balance-card">
+        <h3>Available Balance</h3>
+        <p>₹<span id="balance">0</span></p>
+    </div>
+
+</div>
+<h2>Category-wise Summary</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Total Amount (₹)</th>
+        </tr>
+    </thead>
+
+    <tbody id="categorySummary">
+    </tbody>
+</table>
+
+
+<tbody id="transactionTable">
+    </tbody>
+
+<script src="script.js"></script>
+</body>
+</html>
